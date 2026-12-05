@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: clipbridge
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: node index.js
+    healthCheckPath: /health
+    envVars:
+      - key: CLIPBRIDGE_TOKEN
+        sync: false
